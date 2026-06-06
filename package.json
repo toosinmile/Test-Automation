@@ -1,0 +1,22 @@
+{
+  "name": "uitap-test-automation",
+  "version": "1.0.0",
+  "description": "Cypress BDD test automation framework for UI Testing Automation Playground",
+  "scripts": {
+    "cy:open": "node -e \"const {spawnSync}=require('child_process');const e={...process.env};delete e.ELECTRON_RUN_AS_NODE;spawnSync(process.execPath,['./node_modules/.bin/cypress','open'],{env:e,stdio:'inherit'});\"",
+    "cy:run": "node -e \"const {spawnSync}=require('child_process');const e={...process.env};delete e.ELECTRON_RUN_AS_NODE;const r=spawnSync(process.execPath,['./node_modules/.bin/cypress','run'],{env:e,stdio:'inherit'});process.exit(r.status||0);\"",
+    "cy:run:chrome": "node -e \"const {spawnSync}=require('child_process');const e={...process.env};delete e.ELECTRON_RUN_AS_NODE;const r=spawnSync(process.execPath,['./node_modules/.bin/cypress','run','--browser','chrome'],{env:e,stdio:'inherit'});process.exit(r.status||0);\"",
+    "test": "node -e \"const {spawnSync}=require('child_process');const e={...process.env};delete e.ELECTRON_RUN_AS_NODE;const r=spawnSync(process.execPath,['./node_modules/.bin/cypress','run'],{env:e,stdio:'inherit'});process.exit(r.status||0);\"",
+    "test:headed": "node -e \"const {spawnSync}=require('child_process');const e={...process.env};delete e.ELECTRON_RUN_AS_NODE;const r=spawnSync(process.execPath,['./node_modules/.bin/cypress','run','--headed'],{env:e,stdio:'inherit'});process.exit(r.status||0);\""
+  },
+  "devDependencies": {
+    "@badeball/cypress-cucumber-preprocessor": "^20.1.1",
+    "@bahmutov/cypress-esbuild-preprocessor": "^2.2.3",
+    "cypress": "^13.13.0",
+    "esbuild": "^0.23.0"
+  },
+  "cypress-cucumber-preprocessor": {
+    "nonGlobalStepDefinitions": false,
+    "stepDefinitions": "cypress/e2e/step_definitions/**/*.steps.js"
+  }
+}
